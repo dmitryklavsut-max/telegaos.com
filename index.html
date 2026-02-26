@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TelegaOS — Your Computer, One Chat Away</title>
+<meta name="description" content="TelegaOS — conversational operating system. Send a message, get results. AI agents handle everything: apps, files, cloud, code. Built on Telegram.">
+<meta property="og:title" content="TelegaOS — Your Computer, One Chat Away">
+<meta property="og:description" content="Stop managing apps. Start chatting with your computer. AI agent society does the rest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://telegaos.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e1621;
+  --bg2: #17212b;
+  --surface: #1c2938;
+  --surface2: #242f3d;
+  --border: #2b3945;
+  --tg-blue: #2AABEE;
+  --tg-blue2: #229ED9;
+  --tg-dark: #1a8cd8;
+  --glow: rgba(42,171,238,.15);
+  --green: #4dd964;
+  --amber: #f5a623;
+  --red: #ff6b6b;
+  --text: #f5f5f5;
+  --text2: #8e99a4;
+  --text3: #5b6b78;
+  --bubble-out: #2b5278;
+  --bubble-in: #182533;
+  --font: Inter, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7;overflow-x:hidden}
+
+/* Subtle pattern */
+body::after{content:'';position:fixed;inset:0;opacity:.03;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(42,171,238,.1) 2px,rgba(42,171,238,.1) 3px);pointer-events:none;z-index:9999}
+
+.c{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+section{padding:100px 0}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;background:rgba(14,22,33,.9);backdrop-filter:blur(24px);border-bottom:1px solid rgba(43,57,69,.5)}
+nav .c{display:flex;justify-content:space-between;align-items:center}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo svg{width:32px;height:32px}
+.nav-logo span{font-weight:700;font-size:20px;color:var(--text);letter-spacing:-.5px}
+.nav-logo em{font-style:normal;color:var(--tg-blue);font-weight:800}
+.nav-r{display:flex;align-items:center;gap:28px}
+.nav-r a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .3s}.nav-r a:hover{color:var(--tg-blue)}
+.btn-nav{padding:9px 20px;background:var(--tg-blue);color:#fff;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;transition:all .3s}.btn-nav:hover{background:var(--tg-dark);box-shadow:0 4px 20px var(--glow)}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;position:relative;overflow:hidden}
+.hero-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(42,171,238,.12) 0%,transparent 60%);filter:blur(60px);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-text h1{font-size:clamp(36px,4.5vw,56px);font-weight:800;line-height:1.12;margin-bottom:20px;letter-spacing:-.5px}
+.hero-text h1 .hl{color:var(--tg-blue)}
+.hero-text p{font-size:18px;color:var(--text2);margin-bottom:32px;max-width:480px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.btn-hero{padding:15px 32px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;transition:all .3s;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer}
+.btn-blue{background:var(--tg-blue);color:#fff}.btn-blue:hover{background:var(--tg-dark);box-shadow:0 8px 32px var(--glow)}
+.btn-out{background:transparent;color:var(--text);border:1.5px solid var(--border)}.btn-out:hover{border-color:var(--tg-blue);color:var(--tg-blue)}
+.hero-stats{display:flex;gap:36px}
+.hero-stat{text-align:left}
+.hero-stat .n{font-size:28px;font-weight:800;color:var(--tg-blue)}
+.hero-stat .l{font-size:13px;color:var(--text3);margin-top:2px}
+
+/* Chat mockup */
+.chat-mock{background:var(--bg2);border-radius:16px;border:1px solid var(--border);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);max-width:400px;margin-left:auto}
+.chat-header{background:var(--surface);padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--tg-blue),var(--tg-dark));display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;font-weight:700}
+.chat-info .name{font-weight:600;font-size:15px}.chat-info .status{font-size:12px;color:var(--green)}
+.chat-body{padding:16px;min-height:320px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.5;animation:msgIn .4s ease forwards;opacity:0}
+.msg-out{background:var(--bubble-out);align-self:flex-end;border-bottom-right-radius:4px}
+.msg-in{background:var(--bubble-in);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px}
+.msg .who{font-size:11px;font-weight:600;margin-bottom:4px}
+.who-leg{color:var(--tg-blue)}.who-exe{color:var(--amber)}.who-jud{color:var(--green)}
+.msg .time{font-size:11px;color:var(--text3);text-align:right;margin-top:4px}
+.msg-img{background:var(--bubble-in);border:1px solid var(--border);align-self:flex-start;border-radius:12px;border-bottom-left-radius:4px;padding:8px;max-width:85%;opacity:0;animation:msgIn .4s ease forwards}
+.img-placeholder{width:200px;height:130px;border-radius:8px;background:linear-gradient(135deg,#1a3a2a,#0d2818);display:flex;align-items:center;justify-content:center;font-size:40px}
+.d1{animation-delay:.3s}.d2{animation-delay:.8s}.d3{animation-delay:1.4s}.d4{animation-delay:2s}.d5{animation-delay:2.5s}.d6{animation-delay:3s}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:32px;transition:all .4s}
+.feat:hover{border-color:var(--tg-blue);transform:translateY(-3px);box-shadow:0 12px 40px rgba(42,171,238,.08)}
+.feat .icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
+.feat h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.feat p{color:var(--text2);font-size:14px;line-height:1.7}
+.ic-blue{background:rgba(42,171,238,.12)}.ic-green{background:rgba(77,217,100,.12)}.ic-amber{background:rgba(245,166,35,.12)}.ic-red{background:rgba(255,107,107,.12)}.ic-purple{background:rgba(175,82,222,.12)}.ic-cyan{background:rgba(100,210,255,.12)}
+
+/* Genesis section */
+.genesis-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.genesis-timeline{position:relative;padding-left:32px}
+.genesis-timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--tg-blue),var(--green),var(--amber),transparent)}
+.gen-step{position:relative;margin-bottom:28px}
+.gen-step::before{content:'';position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--tg-blue);border:2px solid var(--bg)}
+.gen-step.s2::before{background:var(--tg-blue)}.gen-step.s3::before{background:var(--green)}.gen-step.s4::before{background:var(--amber)}.gen-step.s5::before{background:var(--text3)}
+.gen-step .day{font-family:var(--mono);font-size:11px;color:var(--tg-blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.gen-step h4{font-size:16px;font-weight:600;margin-bottom:4px}
+.gen-step p{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* Comparison */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.compare-card{border-radius:14px;padding:32px;border:1px solid var(--border)}
+.compare-card.old{background:rgba(255,107,107,.04);border-color:rgba(255,107,107,.2)}
+.compare-card.new{background:rgba(42,171,238,.04);border-color:rgba(42,171,238,.3)}
+.compare-card h3{font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.compare-card .items{display:flex;flex-direction:column;gap:10px}
+.compare-card .item{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text2);line-height:1.5}
+.item .mark{flex-shrink:0;margin-top:2px;font-size:16px}
+
+/* CTA */
+.cta-section{text-align:center;padding:100px 0;position:relative}
+.cta-section::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(42,171,238,.08) 0%,transparent 60%);pointer-events:none}
+.cta-section h2{font-size:clamp(28px,4vw,44px);font-weight:800;margin-bottom:16px;letter-spacing:-.5px}
+.cta-section p{color:var(--text2);font-size:18px;margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto}
+
+/* Section headers */
+.stag{font-family:var(--mono);font-size:12px;color:var(--tg-blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.stitle{font-size:clamp(28px,3.5vw,40px);font-weight:800;margin-bottom:16px;letter-spacing:-.5px}
+.sdesc{color:var(--text2);font-size:17px;max-width:560px;margin-bottom:48px}
+
+/* Footer */
+footer{padding:48px 0;border-top:1px solid var(--border)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.foot-brand .logo{font-weight:800;font-size:20px;margin-bottom:8px}.foot-brand .logo em{color:var(--tg-blue);font-style:normal}
+.foot-brand p{color:var(--text3);font-size:13px;max-width:280px}
+.foot-col h4{font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.foot-col a{display:block;color:var(--text3);text-decoration:none;font-size:14px;margin-bottom:8px;transition:color .3s}.foot-col a:hover{color:var(--tg-blue)}
+.foot-bottom{margin-top:40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.foot-bottom p{font-size:12px;color:var(--text3)}
+.foot-bottom a{color:var(--text3);text-decoration:none;font-size:12px;margin-left:20px}.foot-bottom a:hover{color:var(--tg-blue)}
+
+@media(max-width:768px){
+  .hero-grid,.genesis-grid,.compare,.foot-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .chat-mock{margin:40px auto 0;max-width:100%}
+  .hero-stats{flex-wrap:wrap;gap:20px}
+  .nav-r a:not(.btn-nav){display:none}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav><div class="c">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#2AABEE"/><path d="M7 15.5l3.5-1.5L22 9l-1.5 4-6 6.5-3 .5 1-3.5L7 15.5z" fill="#fff" opacity=".9"/><path d="M12.5 20l-.5-3.5 6-6.5-4.5 7.5 3 4.5-4-2z" fill="#D2E5F1" opacity=".8"/></svg>
+    <span><em>Telega</em>OS</span>
+  </a>
+  <div class="nav-r">
+    <a href="#features">Features</a>
+    <a href="#genesis">Genesis</a>
+    <a href="#why">Why TelegaOS</a>
+    <a href="https://klavtarlab.com" target="_blank">KLAVTAR LAB</a>
+    <a href="https://t.me/snoockey" target="_blank" class="btn-nav">Telegram &#8599;</a>
+  </div>
+</div></nav>
+
+<!-- Hero -->
+<section class="hero"><div class="hero-glow"></div><div class="c">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1>Your computer,<br><span class="hl">one chat away.</span></h1>
+      <p>Stop managing apps. Send a message &mdash; AI agents handle everything. Files, code, design, cloud. All inside Telegram.</p>
+      <div class="hero-actions">
+        <a href="https://t.me/snoockey" class="btn-hero btn-blue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.28-.02-.12.03-2.02 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.4-.27-2.09-.49-.84-.28-1.51-.42-1.45-.89.03-.25.38-.5 1.04-.76 4.09-1.78 6.81-2.96 8.17-3.53 3.89-1.62 4.7-1.9 5.23-1.91.12 0 .37.03.54.17.14.12.18.28.2.47-.01.06.01.24 0 .37z"/></svg>
+          Join Waitlist
+        </a>
+        <a href="#features" class="btn-hero btn-out">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="n">1B+</div><div class="l">Telegram users</div></div>
+        <div class="hero-stat"><div class="n">0</div><div class="l">apps to install</div></div>
+        <div class="hero-stat"><div class="n">&infin;</div><div class="l">tasks possible</div></div>
+      </div>
+    </div>
+
+    <!-- Chat mockup -->
+    <div class="chat-mock">
+      <div class="chat-header">
+        <div class="chat-avatar">T</div>
+        <div class="chat-info"><div class="name">TelegaOS &mdash; System</div><div class="status">&#9679; 5 agents online</div></div>
+      </div>
+      <div class="chat-body">
+        <div class="msg msg-out d1">Remove the background from this photo &#128247;</div>
+        <div class="msg msg-in d2"><div class="who who-leg">&#127963; Legislator</div>Task analyzed. Method: AI background removal via local rembg. Delegating.<div class="time">19:42</div></div>
+        <div class="msg msg-in d3"><div class="who who-exe">&#9889; Executor</div>Agent-Graphics assigned. Processing...<div class="time">19:42</div></div>
+        <div class="msg-img d4"><div class="img-placeholder">&#9989;</div></div>
+        <div class="msg msg-in d5"><div class="who who-jud">&#9878; Judge</div>Quality: 96/100. Tokens used: 0.003$. Saved to Downloads.<div class="time">19:43</div></div>
+        <div class="msg msg-out d6">Perfect. Thanks! &#128588;</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Features -->
+<section id="features"><div class="c">
+  <div class="stag">Features</div>
+  <h2 class="stitle">Everything through one chat</h2>
+  <p class="sdesc">No more switching between 20 apps. Tell TelegaOS what you need &mdash; the agent society figures out how.</p>
+
+  <div class="feat-grid">
+    <div class="feat">
+      <div class="icon ic-blue">&#128172;</div>
+      <h3>Chat is the interface</h3>
+      <p>Write in natural language. Attach files. Get results. Works inside Telegram &mdash; the app you already use every day.</p>
+    </div>
+    <div class="feat">
+      <div class="icon ic-green">&#129504;</div>
+      <h3>Self-organizing agents</h3>
+      <p>Under the hood: a society of AI agents that evolve, compete, and optimize. The system gets smarter the more you use it.</p>
+    </div>
+    <div class="feat">
+      <div class="icon ic-amber">&#128081;</div>
+      <h3>Triad governance</h3>
+      <p>Three rulers manage the society: Legislator plans, Executor delegates, Judge ensures quality. Inspired by real governance.</p>
+    </div>
+    <div class="feat">
+      <div class="icon ic-red">&#128176;</div>
+      <h3>Token economy</h3>
+      <p>Every action has a cost. Agents compete to spend less while delivering more. You see exactly where your money goes.</p>
+    </div>
+    <div class="feat">
+      <div class="icon ic-purple">&#129516;</div>
+      <h3>Genetic evolution</h3>
+      <p>Agents inherit skills from parents and develop unique abilities. Anti-cloning system ensures diversity and innovation.</p>
+    </div>
+    <div class="feat">
+      <div class="icon ic-cyan">&#127760;</div>
+      <h3>Privacy-first</h3>
+      <p>AI inference runs through Cocoon &mdash; Telegram's decentralized compute network. Your data never touches centralized clouds.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- Genesis -->
+<section id="genesis" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="c">
+  <div class="genesis-grid">
+    <div>
+      <div class="stag">Genesis</div>
+      <h2 class="stitle">Your system is born,<br>not installed</h2>
+      <p class="sdesc">No setup wizards. Two founder agents &mdash; Adam & Eve &mdash; create your personal AI society through a conversation with you.</p>
+    </div>
+    <div class="genesis-timeline">
+      <div class="gen-step s1"><div class="day">Days 1&ndash;2</div><h4>&#128296; Adam scans your PC</h4><p>Hardware, software, usage patterns. Determines your profile: developer, designer, gamer, or multitasker.</p></div>
+      <div class="gen-step s2"><div class="day">Day 2</div><h4>&#127807; Eve learns who you are</h4><p>Through dialogue, she builds your psychological portrait: communication style, preferences, temperament.</p></div>
+      <div class="gen-step s3"><div class="day">Day 3</div><h4>&#129483; First agents are born</h4><p>Adam creates workers tailored to your software stack. Eve creates social agents for communications and scheduling.</p></div>
+      <div class="gen-step s4"><div class="day">Day 4</div><h4>&#128081; The Triad emerges</h4><p>Together they birth the three rulers &mdash; calibrated to your personality. Formal user? Formal agents. Casual? They match.</p></div>
+      <div class="gen-step s5"><div class="day">Day 7</div><h4>&#127793; Founders rest</h4><p>Adam & Eve archive themselves. The society lives on its own. If you ever reinstall &mdash; they resurrect and rebuild.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Why TelegaOS -->
+<section id="why"><div class="c">
+  <div class="stag">Why TelegaOS</div>
+  <h2 class="stitle">The old way vs. the new way</h2>
+
+  <div class="compare">
+    <div class="compare-card old">
+      <h3><span style="font-size:20px">&#128308;</span> Without TelegaOS</h3>
+      <div class="items">
+        <div class="item"><span class="mark">&#10060;</span> Find an app for each task</div>
+        <div class="item"><span class="mark">&#10060;</span> Install, update, learn the interface</div>
+        <div class="item"><span class="mark">&#10060;</span> Switch between 20 windows</div>
+        <div class="item"><span class="mark">&#10060;</span> Pay for 10 subscriptions you barely use</div>
+        <div class="item"><span class="mark">&#10060;</span> You serve the machine</div>
+      </div>
+    </div>
+    <div class="compare-card new">
+      <h3><span style="font-size:20px">&#128309;</span> With TelegaOS</h3>
+      <div class="items">
+        <div class="item"><span class="mark">&#9989;</span> Write what you need in one chat</div>
+        <div class="item"><span class="mark">&#9989;</span> Agents pick the best tool automatically</div>
+        <div class="item"><span class="mark">&#9989;</span> One window. One conversation. All results.</div>
+        <div class="item"><span class="mark">&#9989;</span> Built-in advisor optimizes your spending</div>
+        <div class="item"><span class="mark">&#9989;</span> The machine serves you</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<section class="cta-section"><div class="c">
+  <h2>Ready to chat with<br>your <span style="color:var(--tg-blue)">computer</span>?</h2>
+  <p>TelegaOS is in active development. Join the waitlist to be first in line.</p>
+  <a href="https://t.me/snoockey" class="btn-hero btn-blue" style="font-size:17px;padding:16px 40px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.28-.02-.12.03-2.02 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.4-.27-2.09-.49-.84-.28-1.51-.42-1.45-.89.03-.25.38-.5 1.04-.76 4.09-1.78 6.81-2.96 8.17-3.53 3.89-1.62 4.7-1.9 5.23-1.91.12 0 .37.03.54.17.14.12.18.28.2.47-.01.06.01.24 0 .37z"/></svg>
+    Join via Telegram
+  </a>
+</div></section>
+
+<!-- Footer -->
+<footer><div class="c">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo"><em>Telega</em>OS</div>
+      <p>A conversational operating system powered by self-organizing AI agent society. Built on Telegram.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <a href="#features">Features</a>
+      <a href="#genesis">Genesis</a>
+      <a href="#why">Why TelegaOS</a>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <a href="https://klavtarlab.com" target="_blank">KLAVTAR LAB</a>
+      <a href="https://github.com/dmitryklavsut-max" target="_blank">GitHub</a>
+      <a href="mailto:klavtarlab@gmail.com">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>Connect</h4>
+      <a href="https://t.me/snoockey" target="_blank">Telegram</a>
+      <a href="mailto:klavtarlab@gmail.com">klavtarlab@gmail.com</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>&copy; 2026 KLAVTAR LAB. All rights reserved.</p>
+    <div><a href="https://klavtarlab.com">klavtarlab.com</a><a href="https://telegaos.com">telegaos.com</a></div>
+  </div>
+</div></footer>
+
+</body>
+</html>
